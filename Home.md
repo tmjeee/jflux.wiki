@@ -37,6 +37,16 @@ public class MyDispatcher extends Dispatcher {
    ...
 }
 ```
+## Event
+An immutable object emitted by ```Store```
+
+```java
+ Event event = new Event.Builder()
+             .set(EVENT_TYPE, "someEventType")
+             .set(DATA, ...)
+             .build();
+```
+
 
 ## Store
 Perform all laborious tasks, runs on a non-ui thread. 
