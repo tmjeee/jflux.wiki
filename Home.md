@@ -24,7 +24,11 @@ A singleton global entry point for all interactions from UI (View). To be called
 ```java
 
 public class MyDispatcher extends Dispatcher {
- 
+   ...
+   MyDispatcher(PlatformHelper platformHelper, Store... stores) {
+     super(platformHelper, stores);
+   }
+   ...
    public void doSomething(String param, SomeData someData, ...) {
        // create action and dispatch it, needs to be run on ui-thread
        Action action = ...
@@ -39,6 +43,10 @@ Perform all laborious tasks, runs on a non-ui thread.
 ```java
 public class MyStore extends Store {
    ....
+   MyStore(PlatformHelper platformHelper) {
+      super(platformHelper);
+   }
+   ...
    protected void callback(Action action) {
        // run in a non-ui thread
        ...
