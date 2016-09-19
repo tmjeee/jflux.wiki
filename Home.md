@@ -96,12 +96,6 @@ public class MyView extends JPanel implements View, ActionListener {
 ```
 
 # Gluing it all together, the Glue Works
-
-Pick a ```PlatformHelper```
-```java
-
-```
-
 Pick a ```PlatformHelper``` and glue it up with ```Store``` and ```Dispatcher```
 ```java 
 public class MySingleton {
