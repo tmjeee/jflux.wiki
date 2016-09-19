@@ -34,6 +34,7 @@ public class MyDispatcher extends Dispatcher {
        Action action = ...
        dispatch(action);
    }
+   ...
 }
 ```
 
@@ -62,6 +63,7 @@ public class MyStore extends Store {
          ...
        }
    }
+   ...
 }
 ```
 
@@ -71,13 +73,13 @@ implements ```View``` interface, allowing it to received events from ```Store```
 
 ```java
 public class MyView extends JPanel implements View, ActionListener {
-
+     ...
      public void actionPerformed(ActionEvent e) {
          // Grab Dispatcher from eg. a singleton
          MyDispatcher myDispatcher = ....
          myDispatcher.doSomething(...);
      }
-
+     ...
      public void onEvent(Event e) {
        // will always be in UI-Thread
        String eventType = e.get(EVENT_TYPE);
@@ -89,6 +91,7 @@ public class MyView extends JPanel implements View, ActionListener {
           break;
        }
      }
+     ...
 }  
 ```
 
@@ -102,7 +105,7 @@ Pick a ```PlatformHelper```
 Pick a ```PlatformHelper``` and glue it up with ```Store``` and ```Dispatcher```
 ```java 
 public class MySingleton {
-
+ ...
  // jvm will ensure this is thread-safe, through lazy init of class metadata, essentially like a exclusive lock 
  static class Holder {
      static final PlatformHelper swingPlatformHelper =  new SwingPlatformHelper();
@@ -119,6 +122,7 @@ public class MySingleton {
  public static MyDispatcher myDispatcher() {
     return Holder.myDispatcher;
  }
+ ...
 }
 ```
 
