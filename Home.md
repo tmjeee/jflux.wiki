@@ -38,6 +38,7 @@ Perform all laborious tasks, runs on a non-ui thread.
 
 ```java
 public class MyStore extends Store {
+   ....
    protected void callback(Action action) {
        // run in a non-ui thread
        ...
@@ -61,7 +62,13 @@ public class MyStore extends Store {
 implements ```View``` interface, allowing it to received events from ```Store```, automatically runs on UI-thread.
 
 ```java
-public class MyView extends JPanel implements View {
+public class MyView extends JPanel implements View, ActionListener {
+
+     public void actionPerformed(ActionEvent e) {
+         // Grab Dispatcher from eg. a singleton
+         MyDispatcher myDispatcher = ....
+         myDispatcher.doSomething(...);
+     }
 
      public void onEvent(Event e) {
        // will always be in UI-Thread
@@ -79,4 +86,31 @@ public class MyView extends JPanel implements View {
 
 # Gluing it all togenter, the Glue Works
 
+Pick a ```PlatformHelper```
+```java
+
+```
+
+Pick a ```PlatformHelper``` and glue it up with ```Store``` and ```Dispatcher```
+```java 
+public class MySingleton {
+
+ // jvm will ensure this is thread-safe, through lazy init of class metadata, essentially like a exclusive lock 
+ static class Holder {
+     static final PlatformHelper swingPlatformHelper =  new SwingPlatformHelper();
+     // or any of the followings 
+     // static final PlatformHelper javaFxPlatformHelper = new JavaFxPlatformHelper();
+     // static final PlatformHelper androidPlatformHelper = new AndroidPlatformHelper();
+
+     static final MyStore myStore = new MyStore(platformHelper);
+     static final MyDispatcher myDispatcher = new MyDispatcher(platformHelper, myStore, myStore2, ...);
+ }
+ public static MyStore myStore() {
+    return Holder.myStore;
+ }
+ public static MyDispatcher myDispatcher() {
+    return Holder.myDispatcher;
+ }
+}
+```
 
