@@ -83,7 +83,20 @@ public class MyStore extends Store {
 implements ```View``` interface, allowing it to received events from ```Store```, automatically runs on UI-thread.
 
 ```java
-public class MyView extends JPanel implements View, ActionListener {
+public class MyView extends JPanel implements View, ActionListener, Lifecycle {
+     ...
+      // Lifecycle init(), runs in UI-Thread, invoked before UI is made visible
+     public void ready() {
+         // Grab MyStore from eg. a Singleton
+         MyStore myStore = ... 
+         myStore.register(this);
+     }
+     ...
+     // Lifecycle's destroy(), invoked before UI to to be removed, run on UI-Thread
+     public void destroy() { 
+        MyStore myStore = ...
+        myStore.unregister(this);
+     }
      ...
      public void actionPerformed(ActionEvent e) {
          // Grab Dispatcher from eg. a singleton
