@@ -95,7 +95,7 @@ public class MyView extends JPanel implements View, ActionListener {
 }  
 ```
 
-# Gluing it all togenter, the Glue Works
+# Gluing it all together, the Glue Works
 
 Pick a ```PlatformHelper```
 ```java
