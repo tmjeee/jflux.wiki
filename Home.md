@@ -4,6 +4,7 @@ This is a [Java](http://java.com) version of [Flux Architecture](https://faceboo
 Key components are 
 * Action 
 * Dispatcher 
+* Event
 * Store
 * View / UI
 
