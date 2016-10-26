@@ -65,7 +65,8 @@ public class MyStore extends Store {
        switch(action.get(ACTION_TYPE)) {
          case "someActionType":
             // do long-running operations and obtained information 
-            // needed by the UI (View)
+            // needed by the UI (View), this will inform the View's onEvent(...)
+            // method, which will always be executed in ui-thread
             emitEvent(new Event.Builder()
                        .set(EVENT_TYPE, "someEventType")
                        .set(DATA, ...)
